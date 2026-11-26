@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | ประวัติอาหาร</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+    <script type="module" src="history.js"></script>
+
+</head>
+<body>
+
+<header id="navbar"></header>
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <span class="tag">FOOD HISTORY</span>
+
+        <h1>ประวัติอาหารของฉัน</h1>
+
+        <p>ติดตามการสแกนและการรับประทานอาหารย้อนหลัง</p>
+
+    </div>
+
+
+    <section class="stat-grid">
+
+        <div class="panel">
+
+            <i class="fa-solid fa-camera large-icon"></i>
+
+            <p>จำนวนรายการสแกน</p>
+
+            <h1 id="totalScans">0</h1>
+
+        </div>
+
+        <div class="panel">
+
+            <i class="fa-solid fa-fire"
+               style="font-size:35px;color:#ed913c;margin-bottom:15px"></i>
+
+            <p>พลังงานที่รับประทาน</p>
+
+            <h1 id="totalCalories">0 kcal</h1>
+
+        </div>
+
+        <div class="panel">
+
+            <i class="fa-solid fa-utensils"
+               style="font-size:35px;color:#438bd4;margin-bottom:15px"></i>
+
+            <p>จำนวนมื้อที่บันทึก</p>
+
+            <h1 id="totalMeals">0</h1>
+
+        </div>
+
+    </section>
+
+
+    <section class="panel">
+
+        <div class="filter-bar">
+
+            <h2>รายการอาหารย้อนหลัง</h2>
+
+            <select id="historyFilter" onchange="loadHistory()">
+
+                <option value="all">ทั้งหมด</option>
+
+                <option value="today">วันนี้</option>
+
+                <option value="7">ย้อนหลัง 7 วัน</option>
+
+                <option value="30">ย้อนหลัง 30 วัน</option>
+
+            </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ชื่ออาหาร</th>
+
+                        <th>พลังงาน</th>
+
+                        <th>วันที่และเวลา</th>
+
+                        <th>สถานะ</th>
+
+                        <th>รายละเอียด</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="historyTable">
+
+                    <tr>
+
+                        <td colspan="5">กำลังโหลดข้อมูล...</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="summary">
+
+        <h2>
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            ดูแลสุขภาพของคุณทุกวัน
+
+        </h2>
+
+        <p>
+            การบันทึกอาหารอย่างสม่ำเสมอช่วยให้เข้าใจ
+            พฤติกรรมการรับประทานอาหารของตนเองได้ดีขึ้น
+        </p>
+
+        <div class="button-group">
+
+            <a href="scan.html" class="btn">
+
+                <i class="fa-solid fa-camera"></i>
+
+                สแกนอาหารใหม่
+
+            </a>
+
+            <a href="chat.html" class="btn-outline">
+
+                <i class="fa-solid fa-robot"></i>
+
+                ปรึกษา AI
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="footer"></footer>
+
+</body>
+</html>

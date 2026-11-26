@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | สแกนอาหาร</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+
+<header id="navbar"></header>
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <span class="tag">
+            <i class="fa-solid fa-camera"></i>
+            SMART FOOD SCANNER
+        </span>
+
+        <h1>สแกนอาหาร</h1>
+
+        <p>ถ่ายภาพอาหารของคุณเพื่อวิเคราะห์ข้อมูลโภชนาการ</p>
+
+    </div>
+
+
+    <section class="panel scan-panel">
+
+        <div class="upload-box">
+
+            <i class="fa-solid fa-camera-retro large-icon"></i>
+
+            <h2>ถ่ายภาพหรืออัปโหลดรูปอาหาร</h2>
+
+            <p>รองรับไฟล์ JPG และ PNG ขนาดไม่เกิน 10 MB</p>
+
+            <video id="camera" autoplay playsinline muted hidden></video>
+
+            <canvas id="canvas" hidden></canvas>
+
+            <img id="preview" alt="ตัวอย่างภาพอาหาร" hidden>
+
+
+            <div class="button-group">
+
+                <button class="btn" onclick="openCamera()">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    เปิดกล้อง
+
+                </button>
+
+                <button class="btn" id="captureButton"
+                        onclick="capturePhoto()" hidden>
+
+                    <i class="fa-solid fa-circle-dot"></i>
+
+                    ถ่ายภาพ
+
+                </button>
+
+                <label for="foodImage" class="btn-outline">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    เลือกรูปภาพ
+
+                </label>
+
+                <input type="file"
+                       id="foodImage"
+                       accept="image/jpeg,image/png"
+                       onchange="previewImage(event)"
+                       hidden>
+
+            </div>
+
+        </div>
+
+
+        <button id="analyzeButton" class="btn full">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            วิเคราะห์อาหาร
+
+        </button>
+
+
+        <div id="loading" class="ai-loading" hidden>
+
+            <div class="spinner"></div>
+
+            <h3>AI กำลังวิเคราะห์อาหาร</h3>
+
+            <p>กำลังประเมินพลังงานและสารอาหาร...</p>
+
+        </div>
+
+        <p id="scanStatus" class="muted center" role="status"></p>
+
+    </section>
+
+
+    <h2 class="section-title">คำแนะนำในการถ่ายภาพ</h2>
+
+    <section class="menu-grid">
+
+        <div class="menu-card">
+
+            <i class="fa-solid fa-sun"></i>
+
+            <h3>แสงสว่างเพียงพอ</h3>
+
+            <p>ถ่ายภาพในบริเวณที่มองเห็นอาหารชัดเจน</p>
+
+        </div>
+
+        <div class="menu-card">
+
+            <i class="fa-solid fa-expand"></i>
+
+            <h3>ถ่ายให้เห็นทั้งจาน</h3>
+
+            <p>ช่วยให้ AI ประเมินปริมาณอาหารได้ดีขึ้น</p>
+
+        </div>
+
+        <div class="menu-card">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <h3>ภาพไม่เบลอ</h3>
+
+            <p>ตรวจสอบความชัดเจนก่อนวิเคราะห์</p>
+
+        </div>
+
+        <div class="menu-card">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <h3>ข้อมูลโดยประมาณ</h3>
+
+            <p>ผลลัพธ์อาจแตกต่างตามส่วนผสมและปริมาณจริง</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="footer"></footer>
+
+
+<script type="module">
+
+    import { requestAI } from "./ai.js";
+
+    import { auth, db } from "./firebase.js";
+
+    import {
+        collection,
+        addDoc,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const button = document.getElementById("analyzeButton");
+
+    const preview = document.getElementById("preview");
+
+    const loading = document.getElementById("loading");
+
+    const status = document.getElementById("scanStatus");
+
+    button.addEventListener("click", async () => {
+
+        if (preview.hidden || !preview.src.startsWith("data:image/")) {
+
+            alert("กรุณาถ่ายภาพหรือเลือกรูปอาหารก่อน");
+
+            return;
+
+        }
+
+        button.disabled = true;
+
+        loading.hidden = false;
+
+        status.textContent = "";
+
+        try {
+
+            const image = preview.src;
+
+            const result = await requestAI("analyze", { image });
+
+            if (!result.isFood) {
+
+                throw new Error("ไม่พบอาหารในภาพ กรุณาลองใหม่");
+
+            }
+
+            for (const key of ["kcal", "protein", "carbs", "fat"]) {
+
+                if (!Number.isFinite(result[key]) || result[key] < 0) {
+
+                    throw new Error("ข้อมูลโภชนาการไม่สมบูรณ์");
+
+                }
+
+            }
+
+            const user = auth.currentUser;
+
+            if (!user) throw new Error("กรุณาเข้าสู่ระบบ");
+
+            const saved = await addDoc(
+
+                collection(db, "users", user.uid, "scans"),
+
+                {
+
+                    ...result,
+
+                    date: new Date().toISOString(),
+
+                    createdAt: serverTimestamp(),
+
+                    eaten: false
+
+                }
+
+            );
+
+            try {
+
+                sessionStorage.setItem(
+                    "foodImage:" + user.uid + ":" + saved.id,
+                    image
+                );
+
+            } catch (error) {
+
+                console.warn("ไม่สามารถเก็บภาพชั่วคราวได้");
+
+            }
+
+            location.href = "result.html?id=" + encodeURIComponent(saved.id);
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            loading.hidden = true;
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

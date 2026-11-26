@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | อาหารแนะนำ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<header id="navbar"></header>
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <span class="tag">
+            <i class="fa-solid fa-utensils"></i>
+            SMART FOOD RECOMMENDATION
+        </span>
+
+        <h1>อาหารแนะนำสำหรับคุณ</h1>
+
+        <p>
+            ค้นหาเมนูอาหารที่เหมาะกับความต้องการของคุณด้วย AI
+        </p>
+
+    </div>
+
+
+    <section class="panel recommend-control">
+
+        <div>
+
+            <h2>เลือกประเภทอาหาร</h2>
+
+            <p class="muted">
+                ให้ AI ช่วยคิดเมนูอาหารในแต่ละวัน
+            </p>
+
+        </div>
+
+        <div class="recommend-actions">
+
+            <select id="preference">
+
+                <option value="อาหารทั่วไป">อาหารทั่วไป</option>
+
+                <option value="อาหารไทย">อาหารไทย</option>
+
+                <option value="อาหารโปรตีนสูง">โปรตีนสูง</option>
+
+                <option value="อาหารเพิ่มน้ำหนักอย่างเหมาะสม">เพิ่มน้ำหนัก</option>
+
+                <option value="อาหารใยอาหารสูง">ใยอาหารสูง</option>
+
+                <option value="อาหารราคาประหยัด">ราคาประหยัด</option>
+
+                <option value="อาหารเช้า">อาหารเช้า</option>
+
+                <option value="อาหารกลางวัน">อาหารกลางวัน</option>
+
+                <option value="อาหารเย็น">อาหารเย็น</option>
+
+                <option value="อาหารมังสวิรัติ">มังสวิรัติ</option>
+
+                <option value="อาหารครบ 5 หมู่">อาหารครบ 5 หมู่</option>
+
+            </select>
+
+            <button id="recommendButton" class="btn">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                แนะนำอาหาร
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div id="recommendLoading" class="ai-loading" hidden>
+
+        <div class="spinner"></div>
+
+        <h3>AI กำลังค้นหาเมนูที่เหมาะสม...</h3>
+
+    </div>
+
+    <p id="recommendStatus" class="muted" role="status"></p>
+
+
+    <h2 class="section-title">เมนูอาหารแนะนำ</h2>
+
+
+    <section id="recommendGrid" class="food-grid">
+
+
+        <!-- รูปอกไก่ย่าง -->
+
+        <article class="food-card">
+
+            <img src="images/chicken.jpg"
+                 alt="อกไก่ย่าง">
+
+            <div class="food-info">
+
+                <span class="tag">โปรตีนสูง</span>
+
+                <h3>อกไก่ย่าง</h3>
+
+                <p>
+                    แหล่งโปรตีนสำหรับเสริมสร้างกล้ามเนื้อ
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- รูปสลัดผัก -->
+
+        <article class="food-card">
+
+            <img src="images/salad.jpg"
+                 alt="สลัดผัก">
+
+            <div class="food-info">
+
+                <span class="tag">ใยอาหารสูง</span>
+
+                <h3>สลัดผัก</h3>
+
+                <p>
+                    มีวิตามินและใยอาหารจากผัก
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- รูปข้าวกะเพรา -->
+
+        <article class="food-card">
+
+            <img src="images/kaprao.jpg"
+                 alt="ข้าวกะเพราไข่ดาว">
+
+            <div class="food-info">
+
+                <span class="tag">อาหารไทย</span>
+
+                <h3>ข้าวกะเพราไข่ดาว</h3>
+
+                <p>
+                    ให้พลังงานและโปรตีนจากเนื้อสัตว์และไข่
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="summary">
+
+        <h2>
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            เคล็ดลับการรับประทานอาหาร
+
+        </h2>
+
+        <p>
+            ควรรับประทานอาหารให้หลากหลายและครบถ้วน
+            เลือกปริมาณให้เหมาะสมกับกิจกรรมในแต่ละวัน
+            และดื่มน้ำให้เพียงพอ
+        </p>
+
+        <div class="button-group">
+
+            <a href="index.html" class="btn-outline">
+
+                <i class="fa-solid fa-house"></i>
+
+                กลับหน้าหลัก
+
+            </a>
+
+            <a href="chat.html" class="btn">
+
+                <i class="fa-solid fa-robot"></i>
+
+                สอบถาม AI เพิ่มเติม
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer id="footer"></footer>
+
+
+<script type="module">
+
+    import { requestAI } from "./ai.js";
+
+    const button = document.getElementById("recommendButton");
+
+    const loading = document.getElementById("recommendLoading");
+
+    const grid = document.getElementById("recommendGrid");
+
+    const status = document.getElementById("recommendStatus");
+
+
+    button.addEventListener("click", async () => {
+
+        button.disabled = true;
+
+        loading.hidden = false;
+
+        status.textContent = "";
+
+        try {
+
+            const result = await requestAI("recommend", {
+
+                preference: document.getElementById("preference").value
+
+            });
+
+            if (!Array.isArray(result.foods) || !result.foods.length) {
+
+                throw new Error("ไม่พบเมนูอาหารแนะนำ");
+
+            }
+
+            grid.replaceChildren();
+
+            for (const food of result.foods) {
+
+                const card = document.createElement("article");
+
+                card.className = "panel ai-food-card";
+
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-bowl-food";
+
+                const category = document.createElement("span");
+
+                category.className = "tag";
+
+                category.textContent = food.category;
+
+                const name = document.createElement("h2");
+
+                name.textContent = food.name;
+
+                const kcal = document.createElement("h3");
+
+                kcal.textContent = "ประมาณ " + food.kcal + " kcal";
+
+                const benefits = document.createElement("p");
+
+                benefits.textContent = food.benefits;
+
+                const reason = document.createElement("p");
+
+                reason.textContent = food.reason;
+
+                card.append(
+                    icon,
+                    category,
+                    name,
+                    kcal,
+                    benefits,
+                    reason
+                );
+
+                grid.append(card);
+
+            }
+
+            status.textContent =
+                "พบอาหารแนะนำ " + result.foods.length + " เมนู";
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            loading.hidden = true;
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

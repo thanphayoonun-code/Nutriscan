@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | ผลวิเคราะห์อาหาร</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+
+<header id="navbar"></header>
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <span class="tag">NUTRITION ANALYSIS</span>
+
+        <h1>ผลวิเคราะห์อาหาร</h1>
+
+        <p>ข้อมูลพลังงานและสารอาหารโดยประมาณจาก AI</p>
+
+    </div>
+
+    <p id="resultStatus" role="status">กำลังโหลดข้อมูล...</p>
+
+    <div id="aiResult" hidden>
+
+        <section class="panel result-food">
+
+            <img id="aiImage" alt="ภาพอาหารที่สแกน" hidden>
+
+            <div>
+
+                <span class="tag">ผลการวิเคราะห์</span>
+
+                <h2 id="aiName"></h2>
+
+                <p id="aiPortion"></p>
+
+                <div class="calories">
+
+                    <i class="fa-solid fa-fire"></i>
+
+                    <span id="aiCalories">0</span> kcal
+
+                </div>
+
+                <p class="muted">พลังงานโดยประมาณต่อปริมาณที่ประเมิน</p>
+
+            </div>
+
+        </section>
+
+
+        <h2 class="section-title">สารอาหารหลัก</h2>
+
+        <section class="nutrition-grid">
+
+            <div class="panel nutrition-card">
+
+                <i class="fa-solid fa-drumstick-bite"></i>
+
+                <p>โปรตีน</p>
+
+                <h2 id="aiProtein">0 g</h2>
+
+            </div>
+
+            <div class="panel nutrition-card">
+
+                <i class="fa-solid fa-wheat-awn"></i>
+
+                <p>คาร์โบไฮเดรต</p>
+
+                <h2 id="aiCarbs">0 g</h2>
+
+            </div>
+
+            <div class="panel nutrition-card">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <p>ไขมัน</p>
+
+                <h2 id="aiFat">0 g</h2>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <h2>
+
+                <i class="fa-solid fa-heart-circle-check"></i>
+
+                ประโยชน์ของอาหาร
+
+            </h2>
+
+            <p id="aiBenefits"></p>
+
+        </section>
+
+
+        <section class="panel">
+
+            <h2>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                ข้อควรระวัง
+
+            </h2>
+
+            <p id="aiRisks"></p>
+
+        </section>
+
+
+        <section class="summary">
+
+            <h2>
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                คำแนะนำจาก AI
+
+            </h2>
+
+            <p id="aiAdvice"></p>
+
+            <p id="aiUncertainty" class="muted"></p>
+
+        </section>
+
+
+        <h2 class="section-title">เมนูอาหารทางเลือก</h2>
+
+        <section id="aiRecommendations" class="food-grid"></section>
+
+
+        <div class="button-group">
+
+            <button class="btn" id="saveMealButton">
+
+                <i class="fa-solid fa-bookmark"></i>
+
+                บันทึกว่ารับประทานแล้ว
+
+            </button>
+
+            <a href="scan.html" class="btn-outline">
+
+                <i class="fa-solid fa-camera"></i>
+
+                สแกนอีกครั้ง
+
+            </a>
+
+            <a href="history.html" class="btn-outline">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                ดูประวัติ
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer id="footer"></footer>
+
+
+<script type="module">
+
+    import { auth, db } from "./firebase.js";
+
+    import { onAuthStateChanged } from
+    "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    import { doc, getDoc, updateDoc } from
+    "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const status = document.getElementById("resultStatus");
+
+    function show(id, value) {
+
+        document.getElementById(id).textContent =
+            Array.isArray(value) ? value.join(" • ") : (value ?? "-");
+
+    }
+
+    onAuthStateChanged(auth, async user => {
+
+        if (!user) {
+
+            location.href = "login.html";
+
+            return;
+
+        }
+
+        const id = new URLSearchParams(location.search).get("id");
+
+        if (!id) {
+
+            status.textContent = "กรุณาเลือกอาหารจากหน้าสแกนหรือประวัติ";
+
+            return;
+
+        }
+
+        try {
+
+            const reference = doc(db, "users", user.uid, "scans", id);
+
+            const snapshot = await getDoc(reference);
+
+            if (!snapshot.exists()) {
+
+                status.textContent = "ไม่พบข้อมูลอาหาร";
+
+                return;
+
+            }
+
+            const data = snapshot.data();
+
+            show("aiName", data.name);
+
+            show("aiPortion", data.portion);
+
+            show("aiCalories", data.kcal);
+
+            show("aiProtein", data.protein + " g");
+
+            show("aiCarbs", data.carbs + " g");
+
+            show("aiFat", data.fat + " g");
+
+            show("aiBenefits", data.benefits);
+
+            show("aiRisks", data.risks);
+
+            show("aiAdvice", data.advice);
+
+            show("aiUncertainty", data.uncertainty);
+
+            const image = sessionStorage.getItem(
+                "foodImage:" + user.uid + ":" + id
+            );
+
+            if (image && image.startsWith("data:image/")) {
+
+                const element = document.getElementById("aiImage");
+
+                element.src = image;
+
+                element.hidden = false;
+
+            }
+
+            const grid = document.getElementById("aiRecommendations");
+
+            grid.replaceChildren();
+
+            for (const food of Array.isArray(data.recommendations)
+                ? data.recommendations : []) {
+
+                const card = document.createElement("article");
+
+                card.className = "panel ai-food-card";
+
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-bowl-food";
+
+                const title = document.createElement("h3");
+
+                title.textContent = food.name;
+
+                const reason = document.createElement("p");
+
+                reason.textContent = food.reason;
+
+                card.append(icon, title, reason);
+
+                grid.append(card);
+
+            }
+
+            const save = document.getElementById("saveMealButton");
+
+            save.disabled = Boolean(data.eaten);
+
+            if (data.eaten) {
+
+                save.textContent = "บันทึกแล้ว";
+
+            }
+
+            save.onclick = async () => {
+
+                save.disabled = true;
+
+                try {
+
+                    await updateDoc(reference, {
+
+                        eaten: true
+
+                    });
+
+                    location.href = "history.html";
+
+                } catch (error) {
+
+                    alert("บันทึกไม่สำเร็จ");
+
+                    save.disabled = false;
+
+                }
+
+            };
+
+            status.hidden = true;
+
+            document.getElementById("aiResult").hidden = false;
+
+        } catch (error) {
+
+            status.textContent = "ไม่สามารถโหลดข้อมูลได้: " + error.message;
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

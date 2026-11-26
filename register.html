@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | สมัครสมาชิก</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="module" src="auth.js"></script>
+
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <section class="auth-banner">
+
+        <div class="auth-banner-content">
+
+            <div class="brand-symbol">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+            <h1>NutriScan</h1>
+
+            <span class="auth-tag">YOUR HEALTHY JOURNEY</span>
+
+            <h2>เริ่มต้นการดูแลสุขภาพของคุณ</h2>
+
+            <p>
+                สร้างบัญชีเพื่อใช้งานระบบวิเคราะห์อาหาร
+                บันทึกประวัติ และรับคำแนะนำจาก AI
+            </p>
+
+            <div class="auth-features">
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    สแกนอาหารได้อย่างสะดวก
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    จัดเก็บประวัติแยกตามบัญชี
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    เรียนรู้ข้อมูลโภชนาการ
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="auth-form">
+
+        <a href="index.html" class="back-home">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            กลับหน้าหลัก
+
+        </a>
+
+
+        <div class="auth-heading">
+
+            <h1>สร้างบัญชีใหม่</h1>
+
+            <p>สมัครสมาชิกเพื่อเริ่มต้นใช้งาน NutriScan</p>
+
+        </div>
+
+
+        <form id="registerForm">
+
+            <div class="form-group">
+
+                <label for="registerName">ชื่อผู้ใช้งาน</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                           id="registerName"
+                           placeholder="กรอกชื่อของคุณ"
+                           autocomplete="name"
+                           maxlength="80"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="registerEmail">อีเมล</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           id="registerEmail"
+                           placeholder="example@email.com"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="registerPassword">รหัสผ่าน</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           id="registerPassword"
+                           placeholder="อย่างน้อย 8 ตัวอักษร"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="กรอกรหัสผ่านอีกครั้ง"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="btn full">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                สมัครสมาชิก
+
+            </button>
+
+        </form>
+
+
+        <div class="or">หรือสมัครด้วยบัญชีอื่น</div>
+
+
+        <button class="google" onclick="loginGoogle()">
+
+            <i class="fa-brands fa-google"></i>
+
+            ดำเนินการด้วย Google
+
+        </button>
+
+
+        <button class="facebook" onclick="loginFacebook()">
+
+            <i class="fa-brands fa-facebook"></i>
+
+            ดำเนินการด้วย Facebook
+
+        </button>
+
+
+        <p class="muted center">มีบัญชีอยู่แล้ว?</p>
+
+        <a href="login.html" class="btn-outline full">
+
+            เข้าสู่ระบบ
+
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>

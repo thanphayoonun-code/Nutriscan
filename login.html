@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | เข้าสู่ระบบ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="module" src="auth.js"></script>
+
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <section class="auth-banner">
+
+        <div class="auth-banner-content">
+
+            <div class="brand-symbol">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+            <h1>NutriScan</h1>
+
+            <span class="auth-tag">SMART NUTRITION ASSISTANT</span>
+
+            <h2>เริ่มต้นสุขภาพที่ดีไปกับเรา</h2>
+
+            <p>
+                วิเคราะห์อาหารและเรียนรู้ข้อมูลโภชนาการ
+                เพื่อช่วยให้คุณเลือกอาหารได้อย่างเหมาะสม
+            </p>
+
+            <div class="auth-features">
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    วิเคราะห์อาหารจากรูปภาพ
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    ติดตามประวัติการรับประทานอาหาร
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    ผู้ช่วยแนะนำอาหารด้วย AI
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="auth-form">
+
+        <a href="index.html" class="back-home">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            กลับหน้าหลัก
+
+        </a>
+
+
+        <div class="auth-heading">
+
+            <h1>ยินดีต้อนรับกลับมา</h1>
+
+            <p>เข้าสู่ระบบเพื่อใช้งาน NutriScan</p>
+
+        </div>
+
+
+        <button class="google" type="button" onclick="loginGoogle()">
+
+            <i class="fa-brands fa-google"></i>
+
+            เข้าสู่ระบบด้วย Google
+
+        </button>
+
+        <button class="facebook" type="button" onclick="loginFacebook()">
+
+            <i class="fa-brands fa-facebook"></i>
+
+            เข้าสู่ระบบด้วย Facebook
+
+        </button>
+
+
+        <div class="or">หรือเข้าสู่ระบบด้วยอีเมล</div>
+
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="loginEmail">อีเมล</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           id="loginEmail"
+                           placeholder="example@email.com"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="loginPassword">รหัสผ่าน</label>
+
+                <div class="input-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           id="loginPassword"
+                           placeholder="กรอกรหัสผ่าน"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                    class="btn-outline"
+                    onclick="resetPassword()">
+
+                ลืมรหัสผ่าน?
+
+            </button>
+
+
+            <button type="submit" class="btn full">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                เข้าสู่ระบบ
+
+            </button>
+
+        </form>
+
+
+        <p class="center muted">ยังไม่มีบัญชีผู้ใช้งาน?</p>
+
+        <a href="register.html" class="btn-outline full">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            สมัครสมาชิกใหม่
+
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>

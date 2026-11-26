@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan | ผู้ช่วย AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+
+<header id="navbar"></header>
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <span class="tag">AI NUTRITION ASSISTANT</span>
+
+        <h1>พูดคุยกับ NutriScan AI</h1>
+
+        <p>ผู้ช่วยตอบคำถามเกี่ยวกับอาหารและโภชนาการ</p>
+
+    </div>
+
+
+    <section class="panel chat-panel">
+
+        <div class="chat-header">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <div>
+
+                <h2>NutriScan AI</h2>
+
+                <p>ผู้ช่วยด้านโภชนาการของคุณ</p>
+
+            </div>
+
+        </div>
+
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+
+            <div class="message bot">
+
+                สวัสดีครับ! 🌱 ผมคือ NutriScan AI
+                สามารถสอบถามเกี่ยวกับอาหาร พลังงาน
+                สารอาหาร และการรับประทานอาหารได้เลย
+
+            </div>
+
+        </div>
+
+
+        <form id="chatForm" class="chat-input">
+
+            <input type="text"
+                   id="question"
+                   placeholder="พิมพ์คำถามของคุณ..."
+                   maxlength="1500"
+                   required>
+
+            <button class="btn" id="sendButton" type="submit">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                ส่ง
+
+            </button>
+
+        </form>
+
+        <p class="muted center">
+
+            ข้อมูลจาก AI อาจคลาดเคลื่อน
+            ไม่ใช่บริการวินิจฉัยทางการแพทย์
+
+        </p>
+
+    </section>
+
+
+    <h2 class="section-title">คำถามแนะนำ</h2>
+
+    <section class="menu-grid">
+
+        <button class="menu-card"
+                onclick="quickQuestion('อาหารอะไรมีโปรตีนสูงบ้าง?')">
+
+            <i class="fa-solid fa-drumstick-bite"></i>
+
+            <h3>อาหารโปรตีนสูง</h3>
+
+            <p>แนะนำแหล่งโปรตีนที่เหมาะสม</p>
+
+        </button>
+
+
+        <button class="menu-card"
+                onclick="quickQuestion('แนะนำอาหารเช้าที่มีประโยชน์หน่อย')">
+
+            <i class="fa-solid fa-sun"></i>
+
+            <h3>อาหารเช้า</h3>
+
+            <p>เริ่มต้นวันด้วยอาหารที่ดี</p>
+
+        </button>
+
+
+        <button class="menu-card"
+                onclick="quickQuestion('อาหารครบ 5 หมู่มีอะไรบ้าง?')">
+
+            <i class="fa-solid fa-bowl-food"></i>
+
+            <h3>อาหาร 5 หมู่</h3>
+
+            <p>เรียนรู้สารอาหารที่จำเป็น</p>
+
+        </button>
+
+
+        <button class="menu-card"
+                onclick="quickQuestion('แนะนำอาหารสุขภาพราคาประหยัดหน่อย')">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <h3>อาหารประหยัด</h3>
+
+            <p>เมนูสุขภาพในราคาที่เข้าถึงได้</p>
+
+        </button>
+
+    </section>
+
+</main>
+
+<footer id="footer"></footer>
+
+
+<script type="module">
+
+    import { requestAI } from "./ai.js";
+
+    const messages = document.getElementById("chatMessages");
+
+    const form = document.getElementById("chatForm");
+
+    const input = document.getElementById("question");
+
+    const button = document.getElementById("sendButton");
+
+    const conversation = [];
+
+    function addMessage(text, type) {
+
+        const message = document.createElement("div");
+
+        message.className = "message " + type;
+
+        message.textContent = text;
+
+        messages.append(message);
+
+        messages.scrollTop = messages.scrollHeight;
+
+        return message;
+
+    }
+
+    window.quickQuestion = function(text) {
+
+        if (button.disabled) return;
+
+        input.value = text;
+
+        form.requestSubmit();
+
+    };
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (button.disabled) return;
+
+        const question = input.value.trim();
+
+        if (!question) return;
+
+        addMessage(question, "user");
+
+        input.value = "";
+
+        button.disabled = true;
+
+        const pending = addMessage("กำลังคิดคำตอบ...", "bot");
+
+        try {
+
+            const result = await requestAI("chat", {
+
+                question,
+
+                history: conversation.slice(-6)
+
+            });
+
+            if (typeof result.answer !== "string") {
+
+                throw new Error("ไม่ได้รับคำตอบจาก AI");
+
+            }
+
+            pending.textContent = result.answer;
+
+            conversation.push({
+
+                role: "user",
+
+                text: question
+
+            });
+
+            conversation.push({
+
+                role: "assistant",
+
+                text: result.answer
+
+            });
+
+            if (conversation.length > 12) {
+
+                conversation.splice(0, conversation.length - 12);
+
+            }
+
+        } catch (error) {
+
+            pending.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
